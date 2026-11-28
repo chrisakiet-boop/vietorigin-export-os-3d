@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "media_agency_os"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

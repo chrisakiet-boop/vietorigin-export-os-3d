@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "media_agency_os",
+      "front_man": "agency_coordinator",
+      "aliases": [
+        "media_agency_os",
+        "agency_coordinator"
+      ],
+      "url": "media_agency_os"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

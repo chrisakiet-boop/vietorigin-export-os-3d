@@ -1,0 +1,81 @@
+{
+  "brand": "Media Agency OS 3D",
+  "networks": [
+    {
+      "name": "media_agency_os",
+      "front_man": "agency_coordinator",
+      "hocon": "./media_agency_os.network.json",
+      "description": "Inspect our 7-agent 3D AI Media Agency, fly the 3D camera to any department desk, dispatch revenue missions, consult our Revenue Strategist & Finance Controller, and log collected revenue.",
+      "tags": [
+        "agentified-website",
+        "3d-studio",
+        "multi-agent"
+      ],
+      "sample_queries": [
+        "What is our current revenue, runway, and active mission status?",
+        "Focus the 3D camera on BP6 Engineering and dispatch a $1,500 mission to ship the Open Agentic Web demo.",
+        "Ask our Revenue Strategist and Finance Controller how to close the remaining gap to our $15,000 target.",
+        "Can you charge a client's credit card $2,000 right now and email them an invoice?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only page-local actions unless the visitor connects a peer site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "media_agency_os",
+    "front_man": "agency_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#f97316"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "media_agency_os",
+        "front_man": "agency_coordinator",
+        "aliases": [
+          "media_agency_os",
+          "agency_coordinator"
+        ],
+        "url": "media_agency_os"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_agency_state",
+      "focus_department",
+      "toggle_survival_mode",
+      "dispatch_mission",
+      "log_revenue"
+    ]
+  }
+}
