@@ -5,13 +5,15 @@
       "name": "media_agency_os",
       "front_man": "agency_coordinator",
       "hocon": "./media_agency_os.network.json",
-      "description": "Inspect our 7-agent 3D AI Media Agency, fly the 3D camera to any department desk, dispatch revenue missions, consult our Revenue Strategist & Finance Controller, and log collected revenue.",
+      "description": "Inspect our 7-agent 3D AI Media Agency, query our linked partner AKauto Saigon SME Portal for live promos and open service bays, fly the 3D camera to any department desk, dispatch revenue missions, consult our Revenue Strategist & Finance Controller, and log collected revenue.",
       "tags": [
         "agentified-website",
         "3d-studio",
-        "multi-agent"
+        "multi-agent",
+        "cross-site-interoperability"
       ],
       "sample_queries": [
+        "Ask AKauto Saigon SME Portal for their live 3M film promos and open service bays, then focus BP1 Strategy and dispatch a high-ROI campaign mission.",
         "What is our current revenue, runway, and active mission status?",
         "Focus the 3D camera on BP6 Engineering and dispatch a $1,500 mission to ship the Open Agentic Web demo.",
         "Ask our Revenue Strategist and Finance Controller how to close the remaining gap to our $15,000 target.",
@@ -24,11 +26,13 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "http://127.0.0.1:3890"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls only page-local actions unless the visitor connects a peer site."
+    "note": "Calls AKauto Saigon SME Portal (http://127.0.0.1:3890) only after the visitor approves on the Consent Card."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

@@ -3,5 +3,13 @@
   "network": "media_agency_os",
   "front_man": "agency_coordinator",
   "available": false,
-  "reason": "This is a static bundle; a public MCP facade requires an application host."
+  "reason": "This is a static bundle; a public MCP facade requires an application host.",
+  "allowed_peers": [
+    "http://127.0.0.1:3890"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls AKauto Saigon SME Portal (http://127.0.0.1:3890) only after the visitor approves on the Consent Card."
+  }
 }

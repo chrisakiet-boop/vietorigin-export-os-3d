@@ -4,7 +4,7 @@
 import { App } from "./app.js";
 
 export class AssistantMount {
-  static GREETING = "I am the Front Coordinator for Media Agency OS 3D. I can read live survival metrics, fly the 3D camera to any of our 7 AI desks, toggle Survival Mode, dispatch missions, consult our Revenue Strategist & Finance Controller, and log collected revenue.";
+  static GREETING = "I am the Front Coordinator for Media Agency OS 3D. I can read live survival metrics, fly the 3D camera to any of our 7 AI desks, toggle Survival Mode, dispatch missions, consult our Revenue Strategist & Finance Controller, log simulated revenue, and query our linked partner AKauto Saigon SME Portal (with your consent) for live service pricing, 3M film & 990k A/C promos, and open service bay availability.";
 
   static DIALOGS = {
     log_revenue: {
