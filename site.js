@@ -1,16 +1,16 @@
-// Mounts the Open Agentic Web assistant inside Media Agency OS 3D.
+// Mounts the Open Agentic Web assistant inside VietOrigin Export OS 3D.
 // If the visitor has not added an API key yet (or if the runtime fails to boot),
-// the 3D AI Agency Office and Survival HUD continue working 100% independently.
+// the 3D Export Command Hub and Export HUD continue working 100% independently.
 import { App } from "./app.js";
 
 export class AssistantMount {
-  static GREETING = "I am the Front Coordinator for Media Agency OS 3D. I can read live survival metrics, fly the 3D camera to any of our 7 AI desks, toggle Survival Mode, dispatch missions, consult our Revenue Strategist & Finance Controller, log simulated revenue, and query our linked partner AKauto Saigon SME Portal (with your consent) for live service pricing, 3M film & 990k A/C promos, and open service bay availability.";
+  static GREETING = "I am the Export Command Coordinator for VietOrigin Export OS 3D — our $0/mo Direct-to-Global AI Export Hub for Vietnamese Craft Villages & OCOP Farmers. I can read live export impact metrics (+48% artisan income uplift), fly the 3D camera to any of our 7 sculpted AI desks, toggle Export Sprint Mode, dispatch global trade missions, consult our Trade Strategist & FOB Finance Controller, log simulated export revenue, and query our linked partner VietCraft & OCOP Cooperative Portal (with your consent) for live Bat Trang celadon, Van Phuc silk, Cau Dat coffee, and Shan Tuyet tea FOB prices and stock.";
 
   static DIALOGS = {
     log_revenue: {
-      title: "Log collected revenue?",
-      sentence: "This will record the revenue entry in the Survival Mode ledger and trigger a 3D studio energy burst. This is a simulated session ledger — no real payment is processed.",
-      confirm: "Log revenue",
+      title: "Log direct export revenue?",
+      sentence: "This will record the direct artisan export order in the VietOrigin Export OS 3D ledger and trigger a 3D studio energy pulse. This is a simulated session ledger — no real payment or bank wire is processed.",
+      confirm: "Log export revenue",
       decline: "Don't log",
     },
   };
@@ -34,8 +34,8 @@ export class AssistantMount {
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       if (status) {
         status.textContent = needsKey
-          ? "BYOK ready — add an AI provider key in AI model settings below to chat. The 3D Office & Survival HUD work without a key."
-          : "Agent Coordinator connected to Media Agency OS 3D.";
+          ? "BYOK ready — add an AI provider key in AI model settings below to chat. The 3D Export Hub & HUD work without a key."
+          : "Agent Coordinator connected to VietOrigin Export OS 3D.";
       }
       if (!needsKey) {
         AssistantMount.greet();
@@ -43,7 +43,7 @@ export class AssistantMount {
       return booted.engine;
     } catch (error) {
       if (status) {
-        status.textContent = "Assistant could not load. You can still use the 3D Office and Survival HUD directly.";
+        status.textContent = "Assistant could not load. You can still use the 3D Export Hub and Export HUD directly.";
       }
       console.error("Assistant startup failed", error);
       return null;
@@ -118,10 +118,10 @@ export class AssistantMount {
     }
     return {
       "Amount": App.formatUsd(check.amountUsd),
-      "Revenue Engine": `${check.engineId} · ${check.engineName}`,
-      "Note": check.note,
-      "Revenue Total": `${App.formatUsd(check.currentUsd)} → ${App.formatUsd(check.projectedUsd)} (${check.projectedPct}% of ${App.formatUsd(check.targetUsd)})`,
-      "Projected Runway": `${check.projectedRunwayDays} days`,
+      "Export Engine": `${check.engineId} · ${check.engineName}`,
+      "Order Note": check.note,
+      "Direct Export Total": `${App.formatUsd(check.currentUsd)} → ${App.formatUsd(check.projectedUsd)} (${check.projectedPct}% of ${App.formatUsd(check.targetUsd)})`,
+      "Artisan Income Uplift": `+${check.artisanUpliftPct}% kept by Vietnamese artisans ($0/mo server)`,
     };
   }
 

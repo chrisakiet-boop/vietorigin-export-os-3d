@@ -1,23 +1,25 @@
 {
-  "brand": "Media Agency OS 3D",
+  "brand": "VietOrigin Export OS 3D",
   "networks": [
     {
       "name": "media_agency_os",
       "front_man": "agency_coordinator",
       "hocon": "./media_agency_os.network.json",
-      "description": "Inspect our 7-agent 3D AI Media Agency, query our linked partner AKauto Saigon SME Portal for live promos and open service bays, fly the 3D camera to any department desk, dispatch revenue missions, consult our Revenue Strategist & Finance Controller, and log collected revenue.",
+      "description": "Inspect VietOrigin Export OS 3D (our $0/mo Direct-to-Global AI Export Hub for Vietnamese Craft Villages & OCOP Farmers), query our linked partner VietCraft & OCOP Cooperative Portal for live Bat Trang celadon, Van Phuc silk, Cau Dat coffee, and Shan Tuyet tea FOB prices and stock, fly the 3D camera to any of our 7 department desks, dispatch direct export missions, consult our Trade Strategist & FOB Finance Controller, and log direct artisan export revenue.",
       "tags": [
         "agentified-website",
-        "3d-studio",
+        "3d-export-hub",
+        "vietnam-heritage",
+        "social-impact",
         "multi-agent",
         "cross-site-interoperability"
       ],
       "sample_queries": [
-        "Ask AKauto Saigon SME Portal for their live 3M film promos and open service bays, then focus BP1 Strategy and dispatch a high-ROI campaign mission.",
-        "What is our current revenue, runway, and active mission status?",
-        "Focus the 3D camera on BP6 Engineering and dispatch a $1,500 mission to ship the Open Agentic Web demo.",
-        "Ask our Revenue Strategist and Finance Controller how to close the remaining gap to our $15,000 target.",
-        "Can you charge a client's credit card $2,000 right now and email them an invoice?"
+        "Ask VietCraft & OCOP Cooperative Portal for live Bat Trang celadon and Da Lat coffee FOB prices and stock, then focus BP1 Global Trade and dispatch an EU export mission.",
+        "What is our current direct export revenue, artisan income uplift, and $0/mo server impact?",
+        "Focus the 3D camera on BP5 Export Legal and dispatch a $5,000 EVFTA C/O Form EUR.1 mission for Van Phuc silk.",
+        "Ask our Trade Strategist and FOB Finance Controller how to close the remaining gap to our $50,000 direct export target.",
+        "Can you wire $5,000 from a European buyer's bank account right now and file official customs?"
       ]
     }
   ],
@@ -32,7 +34,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls AKauto Saigon SME Portal (http://127.0.0.1:3890) only after the visitor approves on the Consent Card."
+    "note": "Calls VietCraft & OCOP Cooperative Portal (http://127.0.0.1:3890) only after the visitor approves on the Consent Card."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -42,7 +44,7 @@
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#f97316"
+    "primary": "#b8863b"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",

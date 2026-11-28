@@ -1,4 +1,4 @@
-// Core state and operations for Media Agency OS 3D.
+// Core state and operations for VietOrigin Export OS 3D.
 // Exported as an ES module so index.html, office3d.js, site.js, site-actions.js,
 // and bridge/bridge-actions.js share one deterministic source of truth.
 // Safe to import in headless/bridge environments (no DOM required).
@@ -6,144 +6,144 @@
 const INITIAL_DEPARTMENTS = [
   {
     id: "CEO",
-    name: "CEO Chris",
-    shortName: "CEO Chris",
-    role: "Chief Orchestrator",
+    name: "CEO Export Command",
+    shortName: "CEO Command",
+    role: "Chief Export Orchestrator",
     engineId: "ALL",
     status: "survival_hunt",
-    color: "#f59e0b",
-    currentTask: "Directing the 30-day $15,000 SME survival sprint across all 7 AI desks and linked AKauto Saigon SME Portal.",
-    kpi: "$15,000 30-day cashflow target · $0/mo Open Agentic Web hosting",
+    color: "#b8863b",
+    currentTask: "Directing the 30-day $50,000 direct export sprint across 7 AI desks and linked VietCraft & OCOP Cooperative Portal.",
+    kpi: "$50,000 direct export target · +48% artisan income uplift · $0/mo server",
   },
   {
     id: "BP1",
-    name: "BP1 Strategy",
-    shortName: "BP1 Strategy",
-    role: "Growth & Campaign Planning",
-    engineId: "ENG-02",
-    status: "thinking",
-    color: "#06b6d4",
-    currentTask: "Structuring 6-department AI marketing retainers for HCMC SMEs and AKauto Saigon 3M film campaigns.",
-    kpi: "3 validated SME retainers/month · >=35% proposal win rate",
+    name: "BP1 Global Trade",
+    shortName: "BP1 Global Trade",
+    role: "EU/US Buyer Outreach & Export Growth",
+    engineId: "ENG-01",
+    status: "survival_hunt",
+    color: "#0ea5e9",
+    currentTask: "Matching Bat Trang celadon ceramics and Van Phuc silk lots directly with boutique buyers in Zurich, Paris, and Berlin.",
+    kpi: "6 direct EU/US wholesale orders/month · Zero broker markups",
   },
   {
     id: "BP2",
-    name: "BP2 Finance",
-    shortName: "BP2 Finance",
-    role: "Treasury & Runway Control",
+    name: "BP2 FOB Finance",
+    shortName: "BP2 FOB Finance",
+    role: "FOB Pricing, L/C & $0 Hosting Treasury",
     engineId: "ALL",
     status: "working",
     color: "#10b981",
-    currentTask: "Monitoring $1,800/mo burn rate, zero-cost static hosting savings, and 50% upfront deposit policy.",
-    kpi: "Extend runway >60 days · Zero uncollected invoices",
+    currentTask: "Auditing Hai Phong & Cat Lai FOB margins, +48% artisan payout uplift, and $2,000/mo SaaS fee savings from $0 static hosting.",
+    kpi: "+48% net income kept by artisans · $0/mo infrastructure burn",
   },
   {
     id: "BP3",
-    name: "BP3 Production",
-    shortName: "BP3 Production",
-    role: "AI Video & Creative Studio",
+    name: "BP3 Heritage Story",
+    shortName: "BP3 Heritage Story",
+    role: "Craft Village Storytelling & 3D Showcase",
     engineId: "ENG-01",
-    status: "survival_hunt",
+    status: "working",
     color: "#8b5cf6",
-    currentTask: "Producing the 100-video short-form funnel for AKauto Saigon 3M Window Film & 990k A/C Combo.",
-    kpi: "48h turnaround per reel batch · >=4.8/5 SME client CSAT",
+    currentTask: "Crafting multilingual provenance stories for 700-year Bat Trang kiln masters, Van Phuc looms, and Ha Giang tea elders.",
+    kpi: "100% traceable craft origin dossiers · >=4.9/5 buyer trust score",
   },
   {
     id: "BP4",
-    name: "BP4 Research",
-    shortName: "BP4 Research",
-    role: "Market Intel & Lead Mining",
-    engineId: "ENG-01",
+    name: "BP4 Co-op Sourcing",
+    shortName: "BP4 Co-op Sourcing",
+    role: "Craft Village & OCOP Inventory QC",
+    engineId: "ENG-02",
     status: "survival_hunt",
-    color: "#fbbf24",
-    currentTask: "Qualifying 25 HCMC automotive & local SME leads replacing $2,000/mo SaaS stacks with Open Agentic Web.",
-    kpi: "25 qualified SME leads/week · 6 booked discovery calls",
+    color: "#f59e0b",
+    currentTask: "Verifying export-grade moisture & glazing lots for Cau Dat Arabica, Shan Tuyet ancient tea, and Bat Trang celadon.",
+    kpi: "4 flagship OCOP & craft cooperatives synced in real time",
   },
   {
     id: "BP5",
-    name: "BP5 Secretary",
-    shortName: "BP5 Secretary",
-    role: "Ops Coordination & Comms",
+    name: "BP5 Export Legal",
+    shortName: "BP5 Export Legal",
+    role: "EVFTA, C/O Form EUR.1 & Customs",
     engineId: "ENG-02",
-    status: "working",
+    status: "thinking",
     color: "#ec4899",
-    currentTask: "Synchronizing AKauto Saigon bay schedules, daily standups, and SME deliverable handoffs.",
-    kpi: "<15 min SLA on executive briefs and client follow-ups",
+    currentTask: "Preparing EVFTA 0% tariff EUR.1 certificates of origin, phytosanitary checks, and EU food-contact ceramic compliance.",
+    kpi: "100% EVFTA customs clearance · <24h export dossier turnaround",
   },
   {
     id: "BP6",
-    name: "BP6 Engineering",
-    shortName: "BP6 Engineering",
-    role: "Systems & Open Agentic Web",
+    name: "BP6 Agentic Tech",
+    shortName: "BP6 Agentic Tech",
+    role: "Open Agentic Web MVP 0.3 & Zero-Backend OS",
     engineId: "ENG-03",
     status: "coding",
-    color: "#f97316",
-    currentTask: "Shipping Zero-Backend Open Agentic Web 3D Office with cross-site Consent Card link to AKauto Saigon.",
-    kpi: "$0/mo static deploys · 100% Open Agentic Web spec compliance",
+    color: "#14b8a6",
+    currentTask: "Maintaining $0/mo static Open Agentic Web 3D hub and Consent-Card bridge to VietCraft & OCOP Cooperative Portal.",
+    kpi: "$0/mo static deploys · 100% Open Agentic Web MVP 0.3 compliance",
   },
 ];
 
 const INITIAL_ENGINES = [
   {
     id: "ENG-01",
-    name: "AKauto 3M Window Film & 990k A/C Combo 100-Video Funnel",
-    owner: "BP3 Production",
-    targetUsd: 6000,
-    collectedUsd: 1200,
-    description: "100-video short-form AI funnel driving bookings for AKauto Saigon 3M Window Film and the 990k A/C evaporator endoscopy combo.",
+    name: "Bat Trang Celadon & Van Phuc Silk Direct EU Boutique Export",
+    owner: "BP1 Global Trade",
+    targetUsd: 22000,
+    collectedUsd: 5800,
+    description: "Direct-from-kiln Bat Trang celadon tableware and Van Phuc handwoven mulberry silk shipped FOB Hai Phong to European design boutiques without 4-5 middlemen.",
   },
   {
     id: "ENG-02",
-    name: "6-Department AI Marketing Retainer for Local SMEs",
-    owner: "BP1 Strategy",
-    targetUsd: 5000,
-    collectedUsd: 800,
-    description: "Full 6-department AI marketing retainer helping emerging-market SMEs replace $2,000/mo SaaS lock-in.",
+    name: "Cau Dat Arabica & Ha Giang Shan Tuyet Direct-to-Roaster",
+    owner: "BP4 Co-op Sourcing",
+    targetUsd: 18000,
+    collectedUsd: 4600,
+    description: "Single-origin Da Lat Cau Dat washed Arabica and ancient-tree Ha Giang Shan Tuyet tea exported directly to specialty roasters and tea houses.",
   },
   {
     id: "ENG-03",
-    name: "Zero-Backend Open Agentic Web 3D Office Setup",
-    owner: "BP6 Engineering",
-    targetUsd: 4000,
-    collectedUsd: 400,
-    description: "Zero-backend static Open Agentic Web 3D command centers and cross-site SME portals hosted at $0/mo.",
+    name: "$0/mo Open Agentic Web Export Hub for Rural OCOP Co-ops",
+    owner: "BP6 Agentic Tech",
+    targetUsd: 10000,
+    collectedUsd: 2400,
+    description: "Zero-backend static Open Agentic Web storefronts and cross-site agent bridges saving rural cooperatives $2,000/mo in SaaS lock-in.",
   },
 ];
 
 const INITIAL_MISSIONS = [
   {
     id: "MIS-101",
-    title: "Launch AKauto Saigon 3M Window Film & 990k A/C Combo 100-Video Funnel batch #1",
-    deptId: "BP3",
+    title: "Sync live Bat Trang celadon & Da Lat coffee FOB quotes from VietCraft Co-op Portal for Zurich buyer",
+    deptId: "BP1",
     engineId: "ENG-01",
-    valueUsd: 2500,
+    valueUsd: 8400,
     status: "active",
     createdAt: "2026-11-28T08:00:00Z",
   },
   {
     id: "MIS-102",
-    title: "Close 6-Department AI Marketing Retainer for 2 HCMC automotive & retail SMEs",
-    deptId: "BP1",
-    engineId: "ENG-02",
-    valueUsd: 1800,
+    title: "Verify EVFTA C/O Form EUR.1 and EU food-contact glaze test for 600-piece Bat Trang shipment",
+    deptId: "BP5",
+    engineId: "ENG-01",
+    valueUsd: 5200,
     status: "active",
     createdAt: "2026-11-28T08:30:00Z",
   },
   {
     id: "MIS-103",
-    title: "Deploy Cross-Site Open Agentic Web link between Media Agency OS 3D and AKauto Saigon SME Portal",
-    deptId: "BP6",
-    engineId: "ENG-03",
-    valueUsd: 2000,
+    title: "Inspect 1,200 kg Cau Dat Honey Arabica & 200 kg Shan Tuyet ancient tea export lots",
+    deptId: "BP4",
+    engineId: "ENG-02",
+    valueUsd: 6800,
     status: "active",
     createdAt: "2026-11-28T09:00:00Z",
   },
   {
     id: "MIS-104",
-    title: "Audit Q4 burn rate and verify $0/mo static hosting savings vs $2,000/mo legacy SaaS",
-    deptId: "BP2",
-    engineId: "ENG-02",
-    valueUsd: 1200,
+    title: "Verify $0/mo static hosting & Consent-Card link between VietOrigin Export OS 3D and VietCraft Portal",
+    deptId: "BP6",
+    engineId: "ENG-03",
+    valueUsd: 2400,
     status: "done",
     createdAt: "2026-11-28T07:30:00Z",
   },
@@ -160,10 +160,12 @@ class AgencyPage {
     this._version = 1;
     this._survivalMode = true;
     this._financial = {
-      targetUsd: 15000,
-      currentUsd: 2400,
-      monthlyBurnUsd: 1800,
-      runwayDays: 30,
+      targetUsd: 50000,
+      currentUsd: 12800,
+      monthlyBurnUsd: 0,
+      saasSavingsMonthlyUsd: 2000,
+      artisanUpliftPct: 48,
+      runwayDays: 365,
     };
     this._departments = deepClone(INITIAL_DEPARTMENTS);
     this._engines = deepClone(INITIAL_ENGINES);
@@ -171,23 +173,23 @@ class AgencyPage {
     this._revenueLog = [
       {
         receiptId: "REV-1001",
-        amountUsd: 1200,
+        amountUsd: 5800,
         engineId: "ENG-01",
-        note: "AKauto Saigon 3M Window Film & 990k A/C funnel deposit",
+        note: "Bat Trang celadon tea set & Van Phuc silk direct FOB order (Geneva boutique)",
         loggedAt: "2026-11-25T10:15:00Z",
       },
       {
         receiptId: "REV-1002",
-        amountUsd: 800,
+        amountUsd: 4600,
         engineId: "ENG-02",
-        note: "Local SME 6-department AI marketing playbook setup",
+        note: "Cau Dat specialty Arabica & Ha Giang Shan Tuyet direct micro-lot shipment (Berlin)",
         loggedAt: "2026-11-26T14:40:00Z",
       },
       {
         receiptId: "REV-1003",
-        amountUsd: 400,
+        amountUsd: 2400,
         engineId: "ENG-03",
-        note: "Zero-backend Open Agentic Web 3D office prototype",
+        note: "OCOP cooperative Open Agentic Web onboarding grant (zero-backend hub)",
         loggedAt: "2026-11-27T16:20:00Z",
       },
     ];
@@ -256,8 +258,11 @@ class AgencyPage {
   }
 
   _computeRunwayDays(currentUsd) {
+    if (this._financial.monthlyBurnUsd <= 0) {
+      return 365;
+    }
     const dailyBurn = this._financial.monthlyBurnUsd / 30;
-    const deltaUsd = currentUsd - 2400;
+    const deltaUsd = currentUsd - 12800;
     const extraDays = deltaUsd / Math.max(1, dailyBurn);
     return Math.max(1, Math.round(30 + extraDays));
   }
@@ -272,7 +277,8 @@ class AgencyPage {
     return {
       ok: true,
       version: this._version,
-      agencyName: "Media Agency OS 3D",
+      agencyName: "VietOrigin Export OS 3D",
+      tagline: "Direct-to-Global AI Export Hub for Vietnamese Craft Villages & OCOP Farmers",
       today: new Date().toISOString().slice(0, 10),
       survivalMode: this._survivalMode,
       selectedDepartmentId: this._selectedDepartmentId,
@@ -282,6 +288,8 @@ class AgencyPage {
         remainingUsd,
         progressPct,
         monthlyBurnUsd: this._financial.monthlyBurnUsd,
+        saasSavingsMonthlyUsd: this._financial.saasSavingsMonthlyUsd,
+        artisanUpliftPct: this._financial.artisanUpliftPct,
         dailyTargetUsd,
         runwayDays: this._financial.runwayDays,
         currency: "USD",
@@ -291,14 +299,16 @@ class AgencyPage {
       missions: deepClone(this._missions),
       revenueLog: deepClone(this._revenueLog),
       partnerPortal: {
-        name: "AKauto Saigon SME Portal",
+        name: "VietCraft & OCOP Cooperative Portal",
         url: "http://127.0.0.1:3890/",
-        networkUrl: "http://127.0.0.1:3890/akauto_portal",
+        networkUrl: "http://127.0.0.1:3890/vietcraft_coop",
       },
       socialImpact: {
-        mission: "Zero-cost Open Agentic Web OS empowering emerging-market SMEs to run a 7-department AI studio without $2,000/mo SaaS lock-in",
-        activeSmeClient: "AKauto Saigon (377 Tan Son & 34-36 Nguyen Huu Canh, HCMC)",
+        mission: "Zero-cost ($0/mo) Open Agentic Web Export OS connecting Vietnamese craft villages and OCOP farmers directly to global buyers without 4-5 layers of middlemen.",
+        activeCooperatives: "Bat Trang Ceramics (Hanoi), Van Phuc Silk (Hanoi), Cau Dat Coffee (Da Lat), Shan Tuyet Tea (Ha Giang)",
         hostingCostUsd: 0,
+        saasSavingsMonthlyUsd: 2000,
+        artisanUpliftPct: 48,
       },
       capabilities: {
         canFocus3DCamera: true,
@@ -308,7 +318,7 @@ class AgencyPage {
         canChargeCreditCards: false,
         canSendRealEmails: false,
         canExecuteBankTransfers: false,
-        note: "This is a 100% static Open Agentic Web demonstration. Revenue entries are simulated in this browser session; no real payments, bank transfers, or emails are sent.",
+        note: "This is a 100% static Open Agentic Web demonstration. Export revenue entries are simulated in this browser session; no real payments, bank wires, or customs filings are executed.",
       },
     };
   }
@@ -492,7 +502,7 @@ class AgencyPage {
       return {
         ok: false,
         field: "engineId",
-        reason: `Unknown revenue engine "${String(engineId)}". Valid engines are: ${this.engineIds().join(", ")}.`,
+        reason: `Unknown export engine "${String(engineId)}". Valid engines are: ${this.engineIds().join(", ")}.`,
       };
     }
     const cleanNote = typeof note === "string" ? note.trim() : "";
@@ -500,7 +510,7 @@ class AgencyPage {
       return {
         ok: false,
         field: "note",
-        reason: "A short revenue note describing the source is required.",
+        reason: "A short export order note describing the buyer or cooperative is required.",
       };
     }
     if (cleanNote.length > 200) {
@@ -537,6 +547,7 @@ class AgencyPage {
       targetUsd: this._financial.targetUsd,
       projectedPct,
       projectedRunwayDays,
+      artisanUpliftPct: this._financial.artisanUpliftPct,
       expectedVersion,
     };
   }
@@ -581,6 +592,7 @@ class AgencyPage {
       currentUsd: this._financial.currentUsd,
       targetUsd: this._financial.targetUsd,
       progressPct: check.projectedPct,
+      artisanUpliftPct: this._financial.artisanUpliftPct,
       runwayDays: this._financial.runwayDays,
       version: this._version,
     };

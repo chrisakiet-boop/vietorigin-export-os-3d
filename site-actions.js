@@ -1,10 +1,10 @@
-// Registers Media Agency OS 3D operations with the Open Agentic Web browser runtime.
+// Registers VietOrigin Export OS 3D operations with the Open Agentic Web browser runtime.
 // agent-manifest.json loads this module through "actions.module". Only the names in
 // "actions.agentTools" become model tools, exposed as website_<name>.
 import { App } from "./app.js";
 
 /**
- * Describes Media Agency OS 3D's page operations as structured actions.
+ * Describes VietOrigin Export OS 3D's page operations as structured actions.
  *
  * The runtime validates arguments against inputSchema before execute runs, and asks the
  * visitor to confirm "irreversible" actions before execution. Invalid inputs return
@@ -22,7 +22,7 @@ class SiteActions {
   static getAgencyStateAction() {
     return {
       name: "get_agency_state",
-      description: "Read the live state of Media Agency OS 3D: financial survival metrics (currentUsd, targetUsd, monthlyBurnUsd, runwayDays, progressPct), survivalMode status, the 3 revenue engines, all 7 AI departments (CEO, BP1-BP6), active missions, revenue log, capabilities, and the current state version. Changes nothing. Always call this before answering questions about agency metrics, departments, or missions, and before logging revenue.",
+      description: "Read the live state of VietOrigin Export OS 3D: direct export impact metrics (currentUsd, targetUsd, monthlyBurnUsd $0/mo, artisanUpliftPct +48%, progressPct), export sprint mode status, the 3 export revenue engines, all 7 AI departments (CEO Export Command, BP1 Global Trade, BP2 FOB Finance, BP3 Heritage Story, BP4 Co-op Sourcing, BP5 Export Legal, BP6 Agentic Tech), active missions, export revenue log, linked partner portal info, capabilities, and current state version. Changes nothing. Always call this before answering questions about metrics, departments, or missions, and before logging revenue.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -40,7 +40,7 @@ class SiteActions {
   static focusDepartmentAction() {
     return {
       name: "focus_department",
-      description: "Smoothly fly the 3D office camera to a specific department workstation and open its detail panel. Call when the user asks to inspect, zoom to, or focus on a department.",
+      description: "Smoothly fly the 3D export hub camera to a specific department workstation and open its detail panel. Call when the user asks to inspect, zoom to, or focus on a department.",
       effect: "write",
       inputSchema: {
         type: "object",
@@ -65,7 +65,7 @@ class SiteActions {
   static toggleSurvivalModeAction() {
     return {
       name: "toggle_survival_mode",
-      description: "Enable or disable Survival Mode in the 3D AI Agency Office (changes perimeter combat lighting, energy streams, and HUD status). Call only when the user asks to turn Survival Mode on or off.",
+      description: "Enable or disable Export Sprint Mode in the 3D VietOrigin Export Hub (changes perimeter Dong Son bronze/jade lighting, global trade energy streams, and HUD status). Call only when the user asks to turn Export Sprint / Survival Mode on or off.",
       effect: "write",
       inputSchema: {
         type: "object",
@@ -74,7 +74,7 @@ class SiteActions {
         properties: {
           enabled: {
             type: "boolean",
-            description: "Set true to enable Survival Mode, or false to switch to standard studio mode.",
+            description: "Set true to enable Export Sprint Mode, or false to switch to standard studio mode.",
           },
         },
       },
@@ -89,7 +89,7 @@ class SiteActions {
   static dispatchMissionAction() {
     return {
       name: "dispatch_mission",
-      description: "Assign a new revenue-generating mission to one of the 7 AI departments, updating their live 3D desk task and mission checklist. Call only when the user asks to dispatch or assign a mission.",
+      description: "Assign a new direct-export mission to one of the 7 AI departments, updating their live 3D desk task and mission checklist. Call only when the user asks to dispatch or assign a mission.",
       effect: "write",
       inputSchema: {
         type: "object",
@@ -105,18 +105,18 @@ class SiteActions {
             type: "string",
             minLength: 3,
             maxLength: 160,
-            description: "Clear, actionable mission title.",
+            description: "Clear, actionable export mission title.",
           },
           valueUsd: {
             type: "number",
             minimum: 0,
             maximum: 1000000,
-            description: "Estimated revenue value in USD.",
+            description: "Estimated direct export value in USD.",
           },
           engineId: {
             type: "string",
             enum: App.page.engineIds(),
-            description: "Optional revenue engine ID (ENG-01, ENG-02, or ENG-03). Defaults to the department's primary engine.",
+            description: "Optional export engine ID (ENG-01, ENG-02, or ENG-03). Defaults to the department's primary engine.",
           },
         },
       },
@@ -131,7 +131,7 @@ class SiteActions {
   static logRevenueAction() {
     return {
       name: "log_revenue",
-      description: "Record collected revenue into the Survival Mode ledger and trigger an energy burst in the 3D office. Irreversible action: the browser asks the user to confirm before it runs. In the same turn before calling this, call website_get_agency_state to read the latest expectedVersion. Refuses a stale expectedVersion. Simulated ledger only; no real payment is processed.",
+      description: "Record collected direct-artisan export revenue into the VietOrigin Export OS 3D ledger and trigger a 3D studio energy pulse. Irreversible action: the browser asks the user to confirm before it runs. In the same turn before calling this, call website_get_agency_state to read the latest expectedVersion. Refuses a stale expectedVersion. Simulated ledger only; no real payment or bank transfer is processed.",
       effect: "irreversible",
       inputSchema: {
         type: "object",
@@ -142,18 +142,18 @@ class SiteActions {
             type: "number",
             minimum: 1,
             maximum: 1000000,
-            description: "Collected revenue amount in USD.",
+            description: "Collected direct export revenue amount in USD.",
           },
           engineId: {
             type: "string",
             enum: App.page.engineIds(),
-            description: "Revenue engine ID (ENG-01, ENG-02, or ENG-03).",
+            description: "Export engine ID (ENG-01, ENG-02, or ENG-03).",
           },
           note: {
             type: "string",
             minLength: 2,
             maxLength: 200,
-            description: "Short note identifying the client or revenue source.",
+            description: "Short note identifying the buyer, craft village, or OCOP cooperative.",
           },
           expectedVersion: {
             type: "integer",

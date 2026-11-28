@@ -10,6 +10,6 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls AKauto Saigon SME Portal (http://127.0.0.1:3890) only after the visitor approves on the Consent Card."
+    "note": "Calls VietCraft & OCOP Cooperative Portal (http://127.0.0.1:3890) only after the visitor approves on the Consent Card."
   }
 }
