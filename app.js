@@ -300,8 +300,8 @@ class AgencyPage {
       revenueLog: deepClone(this._revenueLog),
       partnerPortal: {
         name: "VietCraft & OCOP Cooperative Portal",
-        url: "http://127.0.0.1:3890/",
-        networkUrl: "http://127.0.0.1:3890/vietcraft_coop",
+        url: "https://chrisakiet-boop.github.io/vietcraft-coop-portal/",
+        networkUrl: "https://chrisakiet-boop.github.io/vietcraft-coop-portal/vietcraft_coop",
       },
       socialImpact: {
         mission: "Zero-cost ($0/mo) Open Agentic Web Export OS connecting Vietnamese craft villages and OCOP farmers directly to global buyers without 4-5 layers of middlemen.",

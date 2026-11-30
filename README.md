@@ -18,7 +18,7 @@ Vietnamese traditional craft villages and highland OCOP cooperatives produce wor
 **VietOrigin Export OS 3D** solves both challenges with a Davos-ready, **$0/month** zero-backend Open Agentic Website that merges contemporary Vietnamese cultural heritage (**Đông Sơn Bronze Drum** medallion & **Bát Tràng celadon** architecture) with **Apple Park PBR studio design**:
 
 - **+48% Artisan Income Uplift at $0/mo Server Cost**: Runs 100% client-side in the browser on GitHub Pages or Cloudflare Pages ($0/mo hosting), saving rural cooperatives **$2,000/month** in SaaS fees while cutting out 4–5 layers of export middlemen.
-- **Real Cross-Site Interoperability (2 Linked Open Agentic Websites)**: Connects directly to our live cooperative portal, **VietCraft & OCOP Cooperative Portal** (`http://127.0.0.1:3890/vietcraft_coop`), via the Open Agentic Web **Consent Card** protocol to query live FOB prices, MOQ, EVFTA certifications, and warehouse stock before dispatching 3D export missions.
+- **Real Cross-Site Interoperability (2 Linked Open Agentic Websites)**: Connects directly to our live cooperative portal, **VietCraft & OCOP Cooperative Portal** (`https://chrisakiet-boop.github.io/vietcraft-coop-portal/vietcraft_coop`), via the Open Agentic Web **Consent Card** protocol to query live FOB prices, MOQ, EVFTA certifications, and warehouse stock before dispatching 3D export missions.
 - **PBR 3D Contemporary Vietnamese × Apple Park Headquarters**: Powered by Three.js `RoomEnvironment` PBR reflections, `ACESFilmicToneMapping`, a procedural 1024×1024 **Đông Sơn Bronze Drum** CEO dais, **Bát Tràng celadon** ceramic planters, a rotating **3D Global Trade Holographic Globe**, and **7 realistic sculpted humanoid AI robots** (porcelain clearcoat + brushed titanium joints + curved obsidian visors).
 - **Bring Your Own Key (BYOK)**: Visitors and international buyers supply their own API keys (**Google Gemini**, **OpenAI**, **Anthropic**, **OpenRouter**, or **Mozilla Otari**) locally in the browser — zero backend proxies, zero data lock-in.
 - **Live `website_*` Action Bridge**: Conversations drive the 3D scene directly via `site-actions.js` and `bridge/` — flying the Three.js camera across 7 AI export desks, toggling Export Sprint Mode, dispatching EU/US trade missions, and logging simulated direct export orders with explicit user confirmation.
@@ -50,8 +50,8 @@ VietOrigin Export OS 3D demonstrates **true cross-site agent-to-agent trade coll
                            ▼
 ┌────────────────────────────────────────────────────────┐
 │  Site #2: VietCraft & OCOP Cooperative Portal          │
-│  Origin: http://127.0.0.1:3890                         │
-│  Network: http://127.0.0.1:3890/vietcraft_coop         │
+│  Origin: https://chrisakiet-boop.github.io                         │
+│  Network: https://chrisakiet-boop.github.io/vietcraft-coop-portal/vietcraft_coop         │
 │  Shared Reads: Bat Trang celadon, Van Phuc silk,       │
 │  Cau Dat coffee & Shan Tuyet tea FOB prices & stock    │
 └──────────────────────────┬─────────────────────────────┘
@@ -67,7 +67,7 @@ VietOrigin Export OS 3D demonstrates **true cross-site agent-to-agent trade coll
 
 ### Linked Site Policy & Security Guarantees
 
-- **Partner Network URL**: `http://127.0.0.1:3890/vietcraft_coop` (label: **VietCraft & OCOP Cooperative Portal**), declared in `media_agency_os.hocon`, `media_agency_os.network.json`, `agent-manifest.json` (`allowed_peers`), `.well-known/nsdeploy.json`, and `.well-known/nsdeploy-agent.json` under `peer_policy.mode: "closed"`.
+- **Partner Network URL**: `https://chrisakiet-boop.github.io/vietcraft-coop-portal/vietcraft_coop` (label: **VietCraft & OCOP Cooperative Portal**), declared in `media_agency_os.hocon`, `media_agency_os.network.json`, `agent-manifest.json` (`allowed_peers`), `.well-known/nsdeploy.json`, and `.well-known/nsdeploy-agent.json` under `peer_policy.mode: "closed"`.
 - **Consent Card Behavior**: Before any network request leaves the browser, the runtime displays a Consent Card showing the partner label (`VietCraft & OCOP Cooperative Portal`), host (`127.0.0.1:3890`), and the first 140 characters of the request. Choosing **Always allow** skips the card for that host only until the page is reloaded. Declining sends nothing and produces an honest refusal in chat.
 - **Privacy & Request Minimization**: The front agent is instructed via `partner_rules` to keep every partner request under 140 characters and **never** include personal names, emails, phone numbers, or bank/booking codes.
 - **Browser-Local Execution**: After approval, the partner's network runs inside the visitor's own browser using the visitor's BYOK key and only the read actions the partner's bridge shares with this origin.
@@ -80,13 +80,13 @@ Serve Site #1 on `localhost` and Site #2 on `127.0.0.1` using the spec server (w
 # Terminal 1 — Site #1: VietOrigin Export OS 3D (http://localhost:3889)
 node ../_spec/agentic-web/skills/agentify-website/scripts/serve_site.mjs . --port 3889 --open-as localhost
 
-# Terminal 2 — Site #2: VietCraft & OCOP Cooperative Portal (http://127.0.0.1:3890)
+# Terminal 2 — Site #2: VietCraft & OCOP Cooperative Portal (https://chrisakiet-boop.github.io)
 node ../_spec/agentic-web/skills/agentify-website/scripts/serve_site.mjs ../vietcraft-coop-site --port 3890 --open-as 127.0.0.1
 ```
 
 ### Deploying to Production (GitHub Pages HTTPS)
 
-`http://127.0.0.1:3890` works only on your local machine. Before publishing both sites to GitHub Pages, replace `http://127.0.0.1:3890` with your deployed HTTPS partner URL (for example `https://<your-username>.github.io/vietcraft-coop-site`) in:
+`https://chrisakiet-boop.github.io` works only on your local machine. Before publishing both sites to GitHub Pages, replace `https://chrisakiet-boop.github.io` with your deployed HTTPS partner URL (for example `https://<your-username>.github.io/vietcraft-coop-site`) in:
 
 1. `media_agency_os.hocon` (`tools`, `link_labels`, and rebuild `media_agency_os.network.json` — note that if the partner is under a subpath like `/vietcraft-coop-site/vietcraft_coop`, update the tool name in `How to work` to match).
 2. `agent-manifest.json`, `.well-known/nsdeploy.json`, and `.well-known/nsdeploy-agent.json` (`allowed_peers` origin `https://<your-username>.github.io` and `peer_policy.note`).
@@ -113,7 +113,7 @@ node ../_spec/agentic-web/skills/agentify-website/scripts/serve_site.mjs ../viet
 | Artifact / Directory | Spec Role | Implementation in VietOrigin Export OS 3D |
 | :--- | :--- | :--- |
 | **`.well-known/`** | Agent Discovery Endpoint | Exposes `nsdeploy.json` and `nsdeploy-agent.json` with `allowed_peers` and `closed` peer policy metadata. |
-| **`agent-manifest.json`** | Site Capability Manifest | Declares site identity, entry-point agent (`agency_coordinator`), `allowed_peers` (`http://127.0.0.1:3890`), BYOK router, and registered `website_*` tools. |
+| **`agent-manifest.json`** | Site Capability Manifest | Declares site identity, entry-point agent (`agency_coordinator`), `allowed_peers` (`https://chrisakiet-boop.github.io`), BYOK router, and registered `website_*` tools. |
 | **`media_agency_os.hocon` / `.network.json`** | Multi-Agent Network Graph | Defines the hierarchical agent topology, `link_labels`, `grounding_rules`, `partner_rules`, and `cruse_rules`. |
 | **`runtime/`** | Client-Side Agent Runtime | Zero-backend browser orchestration engine executing BYOK LLM calls and Consent-Card cross-site handoffs. |
 | **`site-actions.js`** | Declarative `website_*` Actions | Implements live DOM and Three.js actions (`get_agency_state`, `focus_department`, `toggle_survival_mode`, `dispatch_mission`, `log_revenue`). |

@@ -17,7 +17,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:3890/vietcraft_coop": "VietCraft & OCOP Cooperative Portal"
+    "https://chrisakiet-boop.github.io/vietcraft-coop-portal/vietcraft_coop": "VietCraft & OCOP Cooperative Portal"
   },
   "commondefs": {
     "replacement_strings": {
@@ -49,7 +49,7 @@
       "tools": [
         "revenue_strategist",
         "finance_controller",
-        "http://127.0.0.1:3890/vietcraft_coop"
+        "https://chrisakiet-boop.github.io/vietcraft-coop-portal/vietcraft_coop"
       ]
     },
     {
